@@ -15,11 +15,19 @@ to the next.
 
 **Repository:** https://github.com/GabrielGH04/group15-ML-pipeline
 
-![The app after a successful run on the churn sample](docs/screenshot-run.png)
+![The data flow after a successful run on the churn sample: every stage done, 20 × 7 in, 19 × 23 out, with the final frame below](docs/screenshot-run.png)
 
 ## Architecture
 
-![Architecture diagram](docs/architecture.svg)
+![Component-and-connector view of one run: the React UI asks the registry to build a pipeline, runs it, and draws the page from the stage events and the final result](docs/architecture.png)
+
+*Component-and-connector view of one run.* (1) The UI asks the registry to build a pipeline from
+the enabled stages, in the order shown in the UI. (2) The registry creates a `Pipeline`. (3) The
+UI calls `run()`. The source writes the parsed frame into pipe p0, each filter reads from its
+input pipe and writes a new frame to its output pipe, and the sink drains the last pipe. While
+the pipeline runs, its stage events update the page; when it finishes it returns a `RunResult`.
+If a filter fails, its output pipe is failed with `UpstreamFailure`, every later stage reports
+"skipped", and the sink returns no output.
 
 ```
 source → pipe 0 → Imputation → pipe 1 → Outlier removal → pipe 2 → Scaling → pipe 3 → Encoding → pipe 4 → Feature extraction → pipe 5 → sink
@@ -95,7 +103,7 @@ Encoding and Feature extraction are then shown as **skipped**.
 
 ## Using the site
 
-![Data source and filter settings](docs/screenshot-config.png)
+![Data source card with the churn sample selected, next to the filter settings](docs/screenshot-config.png)
 
 1. **Data source:** choose *Iris flowers*, *Customer churn (synthetic)* or *Malformed CSV
    (error demo)*, or upload your own CSV (up to 1 MB; empty cells, `NA`, `N/A`, `NaN`, `null`
@@ -119,6 +127,8 @@ Encoding and Feature extraction are then shown as **skipped**.
   later stages are skipped.
 - Set *Encoding → Max one-hot categories* to 2 on the churn data: Encoding fails with
   `TOO_MANY_CATEGORIES` and suggests label encoding.
+
+  ![Encoding marked Failed with the TOO_MANY_CATEGORIES banner and its fix; Feature extraction skipped](docs/screenshot-error.png)
 - Move *Feature extraction* above *Encoding*: it fails with `NOT_NUMERIC`, because the text
   columns have not been encoded yet.
 
@@ -260,7 +270,7 @@ src/
                            StageOutputCard, ActivityLogCard
   themes/glass/            the glass theme (glassTheme.ts and its built files)
 tests/                     Vitest tests (pipeline, filters, e2e, ui)
-docs/                      architecture diagram, screenshots, TDD evidence
+docs/                      architecture diagram (C&C view), screenshots, TDD evidence
 .github/workflows/         GitHub Pages deployment
 ```
 
