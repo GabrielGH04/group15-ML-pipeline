@@ -28,7 +28,7 @@ function Segmented({
   return (
     <VStack gap={1}>
       <Text type="label">{label}</Text>
-      <SegmentedControl label={label} value={value} onChange={onChange} size="sm">
+      <SegmentedControl label={label} value={value} onChange={onChange} size="md">
         {items.map(([v, l]) => (
           <SegmentedControlItem key={v} value={v} label={l} />
         ))}
@@ -59,7 +59,7 @@ function StageOptions({ stage, set }: { stage: StageSetting; set: SetOption }) {
           min={0.5}
           max={10}
           step={0.5}
-          size="sm"
+          size="md"
           width={180}
           hasNumberSteppers
         />
@@ -89,7 +89,7 @@ function StageOptions({ stage, set }: { stage: StageSetting; set: SetOption }) {
             min={1}
             max={100}
             isIntegerOnly
-            size="sm"
+            size="md"
             width={180}
           />
         </HStack>
@@ -105,7 +105,7 @@ function StageOptions({ stage, set }: { stage: StageSetting; set: SetOption }) {
             onChange={(v) => set('varianceThreshold', v)}
             min={0}
             step={0.01}
-            size="sm"
+            size="md"
             width={180}
           />
         </HStack>
@@ -134,10 +134,10 @@ function StageCard({
           <HStack gap={3} vAlign="center">
             <Badge label={String(index + 1)} variant={stage.enabled ? 'purple' : 'neutral'} />
             <VStack gap={0}>
-              <Heading level={5} accessibilityLevel={3}>
+              <Heading level={5} accessibilityLevel={3} color={stage.enabled ? 'primary' : 'disabled'}>
                 {filter.name}
               </Heading>
-              <Text type="supporting" color="secondary">
+              <Text type="supporting" color={stage.enabled ? 'secondary' : 'disabled'}>
                 {filter.description}
               </Text>
             </VStack>
@@ -176,7 +176,7 @@ function StageCard({
 /** The filter chain: enable, reorder and configure every stage. */
 export function PipelineConfigCard({ runner }: { runner: PipelineRunner }) {
   return (
-    <Card>
+    <Card padding={4} elevation="low">
       <VStack gap={4}>
         <HStack hAlign="between" vAlign="center">
           <Heading level={3} accessibilityLevel={2}>

@@ -29,7 +29,7 @@ export function DataSourceCard({ runner }: { runner: PipelineRunner }) {
   const columns = parsed.frame?.columns.map((c) => c.name) ?? []
 
   return (
-    <Card>
+    <Card padding={4} elevation="low">
       <VStack gap={4}>
         <HStack hAlign="between" vAlign="center">
           <Heading level={3} accessibilityLevel={2}>
@@ -52,14 +52,15 @@ export function DataSourceCard({ runner }: { runner: PipelineRunner }) {
                 selectDataset(dataset.id)
               }}
               padding={3}
-              variant={dataset.broken ? 'red' : 'transparent'}>
-              <VStack gap={1}>
+              variant="transparent">
+              <VStack gap={1} hAlign="start">
                 <Heading level={5} accessibilityLevel={3}>
                   {dataset.name}
                 </Heading>
                 <Text type="supporting" color="secondary">
                   {dataset.description}
                 </Text>
+                {dataset.broken && <Badge label="Error demo" variant="error" />}
               </VStack>
             </SelectableCard>
           ))}

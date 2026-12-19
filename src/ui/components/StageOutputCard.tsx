@@ -4,7 +4,7 @@ import { Text, Heading } from '@astryxdesign/core/Text'
 import { Card } from '@astryxdesign/core/Card'
 import { EmptyState } from '@astryxdesign/core/EmptyState'
 import { TabList, Tab } from '@astryxdesign/core/TabList'
-import { Table, pixel } from '@astryxdesign/core/Table'
+import { Table, pixel, proportional } from '@astryxdesign/core/Table'
 import type { TableColumn } from '@astryxdesign/core/Table'
 import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList'
 import type { DataFrame } from '../../pipeline/DataFrame'
@@ -20,6 +20,7 @@ function FrameTable({ frame, target }: { frame: DataFrame; target: string | null
     ...frame.columns.map((column) => ({
       key: column.name,
       header: column.name === target ? `${column.name} (target)` : column.name,
+      width: proportional(1, { minWidth: 136 }),
       align: column.type === 'number' ? ('end' as const) : ('start' as const),
       renderCell: (row: TableRow) => formatCell(row[column.name]),
     })),
@@ -53,7 +54,7 @@ export function StageOutputCard({ runner }: { runner: PipelineRunner }) {
   const selected = tabs.find((t) => t.value === chosen) ?? tabs[tabs.length - 1]
 
   return (
-    <Card>
+    <Card padding={4} elevation="low">
       <VStack gap={4}>
         <VStack gap={0}>
           <Heading level={3} accessibilityLevel={2}>

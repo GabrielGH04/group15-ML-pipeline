@@ -31,9 +31,9 @@ export const glassTheme = {
     "--font-size-3xl": "1.8125rem",
     "--font-size-4xl": "2.1875rem",
     "--font-size-5xl": "2.625rem",
-    "--text-heading-1-size": "var(--font-size-2xl)",
-    "--text-heading-1-weight": "var(--font-weight-semibold)",
-    "--text-heading-1-leading": "1.3333",
+    "--text-heading-1-size": "28px",
+    "--text-heading-1-weight": "var(--font-weight-bold)",
+    "--text-heading-1-leading": "1.2143",
     "--text-heading-2-size": "var(--font-size-xl)",
     "--text-heading-2-weight": "var(--font-weight-semibold)",
     "--text-heading-2-leading": "1.4",
@@ -43,9 +43,9 @@ export const glassTheme = {
     "--text-heading-4-size": "var(--font-size-base)",
     "--text-heading-4-weight": "var(--font-weight-bold)",
     "--text-heading-4-leading": "1.4286",
-    "--text-heading-5-size": "var(--font-size-sm)",
+    "--text-heading-5-size": "15px",
     "--text-heading-5-weight": "var(--font-weight-semibold)",
-    "--text-heading-5-leading": "1.6667",
+    "--text-heading-5-leading": "1.3333",
     "--text-heading-6-size": "var(--font-size-xs)",
     "--text-heading-6-weight": "var(--font-weight-semibold)",
     "--text-heading-6-leading": "1.6",
@@ -61,9 +61,9 @@ export const glassTheme = {
     "--text-code-size": "var(--font-size-base)",
     "--text-code-weight": "var(--font-weight-normal)",
     "--text-code-leading": "1.4286",
-    "--text-supporting-size": "var(--font-size-sm)",
+    "--text-supporting-size": "13px",
     "--text-supporting-weight": "var(--font-weight-normal)",
-    "--text-supporting-leading": "1.6667",
+    "--text-supporting-leading": "1.3846",
     "--text-display-1-size": "var(--font-size-5xl)",
     "--text-display-1-weight": "var(--font-weight-normal)",
     "--text-display-1-leading": "1.2381",
@@ -125,7 +125,7 @@ export const glassTheme = {
     "--color-overlay": "light-dark(#00000080, #000000CC)",
     "--color-overlay-hover": "light-dark(#0000000D, #ffffff0D)",
     "--color-overlay-pressed": "light-dark(#0000001A, #ffffff1A)",
-    "--color-text-primary": "light-dark(#000000, #ffffff)",
+    "--color-text-primary": "light-dark(#1D1D1F, #FFFFFF)",
     "--color-text-secondary": "light-dark(#474747, #9e9e9e)",
     "--color-text-disabled": "light-dark(#919191, #525252)",
     "--color-text-accent": "light-dark(#1b1b1b, #f1f1f1)",
@@ -232,7 +232,8 @@ export const glassTheme = {
         "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-heading-1-size)",
         "fontWeight": "var(--text-heading-1-weight)",
-        "lineHeight": "var(--text-heading-1-leading)"
+        "lineHeight": "var(--text-heading-1-leading)",
+        "letterSpacing": "-0.4px"
       },
       "level:2": {
         "fontFamily": "var(--font-family-heading)",
@@ -396,7 +397,9 @@ export const glassTheme = {
     },
     "segmented-control": {
       "base": {
-        "padding": "var(--spacing-1)"
+        "padding": "var(--spacing-1)",
+        "rowGap": "4px",
+        "columnGap": "4px"
       }
     },
     "segmented-control-item": {
@@ -439,7 +442,8 @@ export const glassTheme = {
         "padding": "var(--spacing-3)",
         "backdropFilter": "blur(18px) saturate(160%)",
         "WebkitBackdropFilter": "blur(18px) saturate(160%)",
-        "boxShadow": "var(--shadow-low)"
+        "boxShadow": "var(--shadow-low)",
+        "borderRadius": "12px"
       },
       "variant:blue": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)"
@@ -467,6 +471,9 @@ export const glassTheme = {
       },
       "variant:yellow": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)"
+      },
+      "elevation:low": {
+        "borderRadius": "28px"
       }
     },
     "section": {
@@ -480,6 +487,23 @@ export const glassTheme = {
         "backgroundAttachment": "fixed"
       }
     },
+    "step-indicator": {
+      "base": {
+        "fontSize": "12px"
+      }
+    },
+    "selector": {
+      "base": {
+        "paddingTop": "4px",
+        "paddingBottom": "4px"
+      }
+    },
+    "metadata-list-item": {
+      "base": {
+        "rowGap": "4px",
+        "columnGap": "4px"
+      }
+    },
     "banner-frame": {
       "base": {
         "backdropFilter": "blur(18px) saturate(160%)",
@@ -487,6 +511,9 @@ export const glassTheme = {
       }
     },
     "selectable-card": {
+      "base": {
+        "borderRadius": "12px"
+      },
       "selected:true": {
         "boxShadow": "0 0 0 2px var(--color-accent), var(--shadow-med)"
       }

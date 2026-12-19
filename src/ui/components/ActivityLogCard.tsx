@@ -38,7 +38,7 @@ const columns: TableColumn<LogRow>[] = [
 export function ActivityLogCard({ runner }: { runner: PipelineRunner }) {
   const rows = runner.run.log as LogRow[]
   return (
-    <Card>
+    <Card padding={4} elevation="low">
       <VStack gap={4}>
         <VStack gap={0}>
           <Heading level={3} accessibilityLevel={2}>

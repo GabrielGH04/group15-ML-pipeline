@@ -17,7 +17,7 @@ export interface SourceSelection {
 
 export type ParsedSource = { frame: DataFrame; error?: undefined } | { frame?: undefined; error: PipelineError }
 
-const ANIMATION_DELAY_MS = 450
+const ANIMATION_DELAY_MS = 200
 
 const fromDataset = (id: string): SourceSelection => {
   const d = getDataset(id)
@@ -31,7 +31,7 @@ const fromDataset = (id: string): SourceSelection => {
 export function usePipelineRunner() {
   const [source, setSource] = useState<SourceSelection>(() => fromDataset(DATASETS[0].id))
   const [stages, setStages] = useState<StageSetting[]>(defaultStages)
-  const [animate, setAnimate] = useState(true)
+  const [animate, setAnimate] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [run, setRun] = useState<RunState>(idleRun)
   const [result, setResult] = useState<RunResult | null>(null)
   /** The enabled stages as they were when the current run started (labels for the flow view). */

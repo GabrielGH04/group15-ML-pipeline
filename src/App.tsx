@@ -33,7 +33,7 @@ export default function App() {
               <Badge label="Pipe-and-Filter architecture" variant="purple" />
             </HStack>
 
-            <Grid columns={{ minWidth: 360, max: 2, repeat: 'fit' }} gap={4}>
+            <Grid columns={{ minWidth: 360, max: 2, repeat: 'fit' }} gap={4} align="start">
               <DataSourceCard runner={runner} />
               <PipelineConfigCard runner={runner} />
             </Grid>

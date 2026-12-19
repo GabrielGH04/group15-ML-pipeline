@@ -48,7 +48,7 @@ export function FlowCard({ runner }: { runner: PipelineRunner }) {
   const pipelineError = run.error
 
   return (
-    <Card>
+    <Card padding={4} elevation="low">
       <VStack gap={4}>
         <HStack hAlign="between" vAlign="center" gap={3} wrap="wrap">
           <VStack gap={0}>
@@ -103,6 +103,7 @@ export function FlowCard({ runner }: { runner: PipelineRunner }) {
                 label={getFilter(stage.id).name}
                 description={description}
                 status={STEP_STATUS[status]}
+                endContent={status === 'error' ? <Badge label="Failed" variant="error" /> : undefined}
               />
             )
           })}
