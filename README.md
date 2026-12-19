@@ -19,7 +19,8 @@ to the next.
 
 ## Architecture
 
-![Component-and-connector view of one run: the React UI asks the registry to build a pipeline, runs it, and draws the page from the stage events and the final result](docs/architecture.png)
+<img width="1522" height="814" alt="ML-Pipeline drawio" src="https://github.com/user-attachments/assets/806f477d-d029-4507-958f-065c1d7e8ca1" />
+
 
 *Component-and-connector view of one run.* (1) The UI asks the registry to build a pipeline from
 the enabled stages, in the order shown in the UI. (2) The registry creates a `Pipeline`. (3) The
